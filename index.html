@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultiShop - One Stop Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+      transition: background 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav.scrolled {
+      background: linear-gradient(90deg, #FFD700, #FFEA00);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .categories {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .categories a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .categories a:hover {
+      color: #FF2400;
+    }
+
+    .welcome {
+      margin: 80px auto 0 auto;
+      max-width: 90%;
+      padding: 150px 20px;
+      text-align: center;
+      background: linear-gradient(to right, #fff8a6, #ffec66);
+      color: #333;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      box-sizing: border-box;
+    }
+
+    .section {
+      padding: 40px 20px;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product p {
+      margin: 0.5rem 0;
+      font-weight: 500;
+    }
+
+    .product span {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+
+    .product button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: #eee;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .product button:hover {
+      background: #000;
+      color: white;
+    }
+
+    #cart-items {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #cart-items ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    #cart-items li {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">MultiShop</div>
+    <div class="categories">
+      <a href="#groceries">Groceries</a>
+      <a href="#jewellery">Jewellery</a>
+      <a href="#footwear">Footwear</a>
+      <a href="#mens">Men's Wear</a>
+      <a href="#womens">Women's Wear</a>
+      <a href="#kids">Kids Wear</a>
+      <a href="#cart">Cart</a>
+    </div>
+  </nav>
+
+  <div class="welcome">Welcome to MultiShop – Your One Stop Store for Everything!</div>
+
+  <div class="section" id="groceries">
+    <h2>Groceries</h2>
+    <div class="products">
+      <div class="product"><p>Apples</p><span>₹120/kg</span><button onclick="addToCart('Apples - ₹120/kg')">Add to Cart</button></div>
+      <div class="product"><p>Bananas</p><span>₹50/dozen</span><button onclick="addToCart('Bananas - ₹50/dozen')">Add to Cart</button></div>
+      <div class="product"><p>Milk</p><span>₹60/litre</span><button onclick="addToCart('Milk - ₹60/litre')">Add to Cart</button></div>
+      <div class="product"><p>Bread</p><span>₹40</span><button onclick="addToCart('Bread - ₹40')">Add to Cart</button></div>
+      <div class="product"><p>Tomatoes</p><span>₹30/kg</span><button onclick="addToCart('Tomatoes - ₹30/kg')">Add to Cart</button></div>
+      <div class="product"><p>Eggs</p><span>₹70/dozen</span><button onclick="addToCart('Eggs - ₹70/dozen')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="jewellery">
+    <h2>Jewellery</h2>
+    <div class="products">
+      <div class="product"><p>Gold Necklace</p><span>₹25,000</span><button onclick="addToCart('Gold Necklace - ₹25,000')">Add to Cart</button></div>
+      <div class="product"><p>Silver Bangles</p><span>₹3,500</span><button onclick="addToCart('Silver Bangles - ₹3,500')">Add to Cart</button></div>
+      <div class="product"><p>Diamond Ring</p><span>₹45,000</span><button onclick="addToCart('Diamond Ring - ₹45,000')">Add to Cart</button></div>
+      <div class="product"><p>Gemstone Earrings</p><span>₹5,000</span><button onclick="addToCart('Gemstone Earrings - ₹5,000')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="footwear">
+    <h2>Footwear</h2>
+    <div class="products">
+      <div class="product"><p>Running Shoes</p><span>₹2,200</span><button onclick="addToCart('Running Shoes - ₹2,200')">Add to Cart</button></div>
+      <div class="product"><p>Casual Sneakers</p><span>₹1,800</span><button onclick="addToCart('Casual Sneakers - ₹1,800')">Add to Cart</button></div>
+      <div class="product"><p>Formal Shoes</p><span>₹3,500</span><button onclick="addToCart('Formal Shoes - ₹3,500')">Add to Cart</button></div>
+      <div class="product"><p>Sandals</p><span>₹950</span><button onclick="addToCart('Sandals - ₹950')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="mens">
+    <h2>Men's Wear</h2>
+    <div class="products">
+      <div class="product"><p>Cotton Shirt</p><span>₹1,200</span><button onclick="addToCart('Cotton Shirt - ₹1,200')">Add to Cart</button></div>
+      <div class="product"><p>Formal Trousers</p><span>₹1,600</span><button onclick="addToCart('Formal Trousers - ₹1,600')">Add to Cart</button></div>
+      <div class="product"><p>Denim Jeans</p><span>₹1,800</span><button onclick="addToCart('Denim Jeans - ₹1,800')">Add to Cart</button></div>
+      <div class="product"><p>Jackets</p><span>₹2,500</span><button onclick="addToCart('Jackets - ₹2,500')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="womens">
+    <h2>Women's Wear</h2>
+    <div class="products">
+      <div class="product"><p>Kurti</p><span>₹999</span><button onclick="addToCart('Kurti - ₹999')">Add to Cart</button></div>
+      <div class="product"><p>Saree</p><span>₹2,500</span><button onclick="addToCart('Saree - ₹2,500')">Add to Cart</button></div>
+      <div class="product"><p>Leggings</p><span>₹499</span><button onclick="addToCart('Leggings - ₹499')">Add to Cart</button></div>
+      <div class="product"><p>Party Dress</p><span>₹3,200</span><button onclick="addToCart('Party Dress - ₹3,200')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="kids">
+    <h2>Kids Wear</h2>
+    <div class="products">
+      <div class="product"><p>Printed T-shirt</p><span>₹450</span><button onclick="addToCart('Printed T-shirt - ₹450')">Add to Cart</button></div>
+      <div class="product"><p>Kids Jeans</p><span>₹800</span><button onclick="addToCart('Kids Jeans - ₹800')">Add to Cart</button></div>
+      <div class="product"><p>Frock</p><span>₹900</span><button onclick="addToCart('Frock - ₹900')">Add to Cart</button></div>
+      <div class="product"><p>School Uniform</p><span>₹1,200</span><button onclick="addToCart('School Uniform - ₹1,200')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+      <ul id="cart-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    function addToCart(item) {
+      const list = document.getElementById('cart-list');
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    }
+  </script>
+</body>
+</html>
